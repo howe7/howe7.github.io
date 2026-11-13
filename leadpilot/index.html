@@ -11,16 +11,17 @@
         const api = 'https://8088-agq3e3eqdc2if4rgqb7eo6dqwq.instabox.tech/api';
         const marker = 'leadpilot_session_api';
         try {
-          if (sessionStorage.getItem(marker) === api) return;
+        const deployment = api + '#migrated-local';
+        if (sessionStorage.getItem(marker) === deployment) return;
           for (const key of Object.keys(sessionStorage)) {
             if (key === 'leadpilot_access_token' || key.startsWith('leadpilot_conversation_') ||
                 key.startsWith('leadpilot_active_request_')) sessionStorage.removeItem(key);
           }
-          sessionStorage.setItem(marker, api);
+          sessionStorage.setItem(marker, deployment);
         } catch (_) { /* Storage may be disabled by the browser. */ }
       })();
     </script>
-    <script type="module" crossorigin src="/leadpilot/assets/index-DkOUyfAg.js"></script>
+    <script type="module" crossorigin src="/leadpilot/assets/index-D0dI451w.js"></script>
     <link rel="stylesheet" crossorigin href="/leadpilot/assets/index-lUZpaxTv.css">
   </head>
   <body><div id="app"></div></body>
