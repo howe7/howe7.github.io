@@ -5,7 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#152921" />
     <title>LeadPilot 线索运营台</title>
-    <script type="module" crossorigin src="/leadpilot/assets/index-CYRKPycR.js"></script>
+    <script>
+      // A saved session belongs to its original backend; do not send it to a new one.
+      (() => {
+        const api = 'https://8088-agq3e3eqdc2if4rgqb7eo6dqwq.instabox.tech/api';
+        const marker = 'leadpilot_session_api';
+        try {
+          if (sessionStorage.getItem(marker) === api) return;
+          for (const key of Object.keys(sessionStorage)) {
+            if (key === 'leadpilot_access_token' || key.startsWith('leadpilot_conversation_') ||
+                key.startsWith('leadpilot_active_request_')) sessionStorage.removeItem(key);
+          }
+          sessionStorage.setItem(marker, api);
+        } catch (_) { /* Storage may be disabled by the browser. */ }
+      })();
+    </script>
+    <script type="module" crossorigin src="/leadpilot/assets/index-DxGxvxF9.js"></script>
     <link rel="stylesheet" crossorigin href="/leadpilot/assets/index-lUZpaxTv.css">
   </head>
   <body><div id="app"></div></body>
